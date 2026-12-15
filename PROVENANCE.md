@@ -18,7 +18,7 @@ Recovered on 2026-12-15 by Claude, read-only, from the sources below. No raw tra
 | S8 | REI II `research/rei2/compose/README.md` (PLAN-1) | f243576, 2026-12-14; drift commit ca72bdf |
 | S9 | Automata `docs/research/HANDOFF.md` §0000, §1, §2, §8 (main checkout, read only) | 198eb53, 2026-12-12 |
 | S10 | Automata `docs/research/AUTOMATA-RESEARCH-REPORT.md` §4.15, §4.17 (LIQUID CORTEX) | 198eb53 |
-| S11 | Claude Code project memories across the three local account dirs (`~/.claude`, `~/.claude-abo`, `~/.claude-fiu`): files on preregistration before claims, results over speed, Astra messages as input not orders, blind expert labelling, smoke tests, Verda time-limit headroom, recovering lost context, citing sources, dataset authoring policy, compute routing | file dates 2026-11-07 … 2026-12-14 |
+| S11 | Claude Code project memories across three local Claude Code account configuration directories: files on preregistration before claims, results over speed, Astra messages as input not orders, blind expert labelling, smoke tests, Verda time-limit headroom, recovering lost context, citing sources, dataset authoring policy, compute routing | file dates 2026-11-07 … 2026-12-14 |
 
 ## Recovered protocols
 
