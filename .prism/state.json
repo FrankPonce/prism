@@ -1,0 +1,16 @@
+{
+  "experiments": [],
+  "last_audit": "",
+  "literature_reviewed": true,
+  "milestones": [
+    {
+      "date": "2026-12-15",
+      "name": "v0.1 built",
+      "reassessed": true
+    }
+  ],
+  "pending_explanations": [],
+  "phase": "auditing",
+  "question": "Can a portable skill suite make AI-assisted research more evidence-governed across disciplines?",
+  "updated_at": "2026-12-15T04:23:54Z"
+}

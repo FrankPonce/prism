@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-15T04:23:54Z",
+  "custodian": "",
+  "disabled_protocols": [],
+  "discipline": "mixed",
+  "enforcement": {
+    "block_sealed_reads": true,
+    "block_unapproved_paid": true,
+    "gate_reports": true
+  },
+  "format": "prism-project/1",
+  "mentor": {
+    "enabled": true,
+    "mode": "researcher"
+  },
+  "mode": "rigorous",
+  "paid_command_patterns": [
+    "gpu_run\\.py(?!.*--(cleanup|dry-run))",
+    "\\baws\\s+ec2\\s+run-instances\\b",
+    "\\bgcloud\\s+compute\\s+instances\\s+create\\b",
+    "\\baz\\s+vm\\s+create\\b",
+    "\\bvastai\\s+create\\b",
+    "\\brunpod(ctl)?\\s+create\\b",
+    "\\bsky\\s+launch\\b",
+    "\\bmodal\\s+run\\b",
+    "\\bterraform\\s+apply\\b"
+  ],
+  "project": "PRISM v0.1",
+  "roles": {
+    "auditor": "",
+    "director": "Frank",
+    "engineer": "",
+    "evaluator": "",
+    "strategist": ""
+  },
+  "sealed_paths": [],
+  "sealed_sets": []
+}

@@ -1,0 +1,97 @@
+{
+  "claims": [
+    {
+      "evidence": [
+        {
+          "key": "tests.run",
+          "type": "result",
+          "value": 132
+        },
+        {
+          "key": "tests.failures",
+          "type": "result",
+          "value": 0
+        },
+        {
+          "key": "tests.errors",
+          "type": "result",
+          "value": 0
+        }
+      ],
+      "evidence_level": "development",
+      "id": "S1",
+      "kind": "quantitative",
+      "provenance": {
+        "author": "claude",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source": "tools/self_results.py"
+      },
+      "status": "supported",
+      "text": "All 132 unit tests pass on Python 3.12",
+      "uncertainty": {
+        "qualitative": "deterministic tests; covers only failure modes the implementer thought of"
+      }
+    },
+    {
+      "evidence": [
+        {
+          "key": "skills.count",
+          "type": "result",
+          "value": 10
+        }
+      ],
+      "evidence_level": "development",
+      "id": "S2",
+      "kind": "quantitative",
+      "provenance": {
+        "author": "claude",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source": "tests/test_skill_suite.py + skill-creator quick_validate"
+      },
+      "status": "supported",
+      "text": "The suite contains 10 skills that pass Agent Skills frontmatter validation",
+      "uncertainty": {
+        "qualitative": "validated against the spec as read on 2026-12-15; not checked with skills-ref"
+      }
+    },
+    {
+      "evidence": [],
+      "evidence_level": "anecdotal",
+      "id": "S3",
+      "kind": "quantitative",
+      "provenance": {
+        "author": "claude",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source": "evaluation/PREREGISTRATION.md"
+      },
+      "status": "hypothesis",
+      "text": "PRISM improves research outcomes"
+    },
+    {
+      "contradicted_by": [
+        "ARIS and Kalaris Labs skills offer these (COMPETITIVE-ANALYSIS.md)"
+      ],
+      "evidence": [
+        {
+          "path": "../COMPETITIVE-ANALYSIS.md",
+          "type": "artifact"
+        }
+      ],
+      "evidence_level": "exploratory",
+      "id": "S4",
+      "kind": "qualitative",
+      "provenance": {
+        "author": "claude",
+        "created_at": "2026-12-15T00:00:00Z",
+        "source": "competitive audit"
+      },
+      "status": "unsupported",
+      "text": "PRISM is novel in offering multi-agent review, recursive loops, literature review or adversarial auditing"
+    }
+  ],
+  "format": "prism-ledger/1",
+  "results": {
+    "path": "self-results.json",
+    "sha256": "1fb437c2846f53a8fe0fd329c8ef9a974c7ec6bc6e1b2e4016f041c5cfbe1ab2"
+  }
+}

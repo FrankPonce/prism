@@ -1,0 +1,14 @@
+{
+  "python": "3.12.1",
+  "skills": {
+    "count": 10
+  },
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 132
+  },
+  "zip": {
+    "sha256": "86e2bea30b126d015f41ba703903c26af43bde62d13f7bc62a3dbb805fcc7b43"
+  }
+}

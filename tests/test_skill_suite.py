@@ -167,3 +167,25 @@ class ActivationProxy(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ZipBuild(unittest.TestCase):
+    def test_zip_is_deterministic_and_complete(self):
+        import hashlib
+        import importlib.util
+        import tempfile
+        import zipfile
+        spec = importlib.util.spec_from_file_location("build_zip", os.path.join(ROOT, "tools", "build_zip.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            pa, pb = mod.build(a), mod.build(b)
+            with open(pa, "rb") as fa, open(pb, "rb") as fb:
+                self.assertEqual(hashlib.sha256(fa.read()).hexdigest(), hashlib.sha256(fb.read()).hexdigest())
+            with zipfile.ZipFile(pa) as z:
+                names = z.namelist()
+        skills = [d for d in os.listdir(SKILLS) if os.path.isdir(os.path.join(SKILLS, d))]
+        for s in skills:
+            self.assertIn(f"{s}/SKILL.md", names)
+        self.assertFalse([n for n in names if "/evals/" in n or n.endswith(".pyc")])
+        self.assertIn("prism/scripts/prism.py", names)

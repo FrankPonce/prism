@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use PRISM, please cite it as below."
+title: "PRISM: Protocol for Rigorous Investigation and Scientific Methodology"
+abstract: "A portable Agent Skills suite and standard-library toolkit for human-directed, AI-accelerated, evidence-governed research: claim-to-evidence ledgers, freezing and custody of evaluation data, bounded recursive research with a gap registry, adversarial auditing across agents, pedagogical transparency (MENTOR) and resource-safe execution (GUARDIAN)."
+type: software
+version: "0.1.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Mediavilla Ponce"
+    given-names: "Frank"
+    affiliation: "Åbo Akademi University"
+keywords:
+  - research methodology
+  - agent skills
+  - reproducibility
+  - AI-assisted research
+  - preregistration
+# license: to be added after the owner's decision (see LICENSE-DECISION.md)

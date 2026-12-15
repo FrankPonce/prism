@@ -112,6 +112,18 @@ class ProjectTests(TempDirCase):
         journal.append(self.path(".prism", "journal.jsonl"), "approval", {"action": "publish", "by": "Frank"})
         self.assertTrue(project.gate(self.dir, "publish").ok)
 
+    def test_ledger_paths_resolve_the_same_in_ledger_check_and_report_gate(self):
+        # Regression: dogfooding found ledger-check (ledger-relative) and gate report (root-relative) disagreed.
+        from prism_tools import ledger
+        self.set_state(last_audit="done")
+        self.write("docs/evidence.md", "x\n")
+        led = {"format": "prism-ledger/1", "claims": [{
+            "id": "C1", "text": "t", "kind": "qualitative", "status": "supported", "evidence_level": "exploratory",
+            "evidence": [{"type": "artifact", "path": "../docs/evidence.md"}]}]}
+        write_json(self.path(".prism", "ledger.json"), led)
+        self.assertTrue(ledger.validate(led, self.path(".prism")).ok)
+        self.assertTrue(project.gate(self.dir, "report").ok)
+
     def test_tampered_journal_blocks_report(self):
         self.set_state(last_audit="done")
         j = self.path(".prism", "journal.jsonl")

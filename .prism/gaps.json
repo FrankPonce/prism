@@ -1,0 +1,87 @@
+{
+  "budget": {
+    "max_cycles": 6,
+    "max_cycles_per_gap": 3,
+    "process_review_every": 3,
+    "stall_cycles": 2
+  },
+  "cycles": [],
+  "format": "prism-gaps/1",
+  "gaps": [
+    {
+      "evidence": [
+        "evaluation/PREREGISTRATION.md not run"
+      ],
+      "id": "G1",
+      "limitation": "no evidence that PRISM improves research outcomes",
+      "proposed_experiments": [
+        {
+          "design": "preregistered A-F comparison including ARIS at matched budgets",
+          "falsified_if": "unsupported claims per 10 claims not lower for B than A",
+          "id": "EVAL-1",
+          "level": "methodological",
+          "uses_data": [
+            {
+              "purpose": "confirm",
+              "set": "eval-tasks-v1"
+            }
+          ]
+        }
+      ],
+      "root_cause": {
+        "hypothesis": "evaluation needs model inference and custodian-written tasks",
+        "type": "measurement"
+      },
+      "severity": "critical",
+      "status": "open",
+      "uncertainty": "high"
+    },
+    {
+      "evidence": [
+        "tests/test_skill_suite.py ActivationProxy; three descriptions edited on 2026-12-15"
+      ],
+      "id": "G2",
+      "limitation": "skill descriptions were adjusted until a lexical activation proxy written by the same author passed",
+      "root_cause": {
+        "hypothesis": "self-authored queries overfit descriptions",
+        "type": "measurement"
+      },
+      "severity": "medium",
+      "status": "open",
+      "uncertainty": "high"
+    },
+    {
+      "evidence": [
+        "tests/test_guardian.py uses MockBackend only"
+      ],
+      "id": "G3",
+      "limitation": "GUARDIAN has no real provider adapter; protections are tested only on a mock",
+      "resolution": "documented in README and guardian.md; adapters on the roadmap, each needs owner approval",
+      "root_cause": {
+        "hypothesis": "no paid provisioning allowed during development",
+        "type": "feasibility"
+      },
+      "severity": "medium",
+      "status": "accepted-limitation",
+      "uncertainty": "medium"
+    },
+    {
+      "evidence": [
+        "LICENSE-DECISION.md"
+      ],
+      "id": "G4",
+      "limitation": "licence not chosen, so the suite cannot be published or reused",
+      "root_cause": {
+        "hypothesis": "owner decision",
+        "type": "feasibility"
+      },
+      "severity": "high",
+      "status": "escalated",
+      "uncertainty": "low"
+    }
+  ],
+  "mode": "rigorous",
+  "process_reviews": [],
+  "project": "PRISM v0.1",
+  "sealed_sets": []
+}

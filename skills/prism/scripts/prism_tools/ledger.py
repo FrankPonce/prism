@@ -9,6 +9,8 @@ Limits:
 - Structural citation checks are NOT factual verification. A bibliography entry with authors, title,
   year and DOI can still be invented, misattributed, or say something different from what the claim
   says. Someone has to open the source and read the cited passage (record that in `verified_by`).
+- Paths (results file, bibliography, artifacts, source texts) are relative to the directory that holds the
+  ledger file. `ledger-check` and `gate report` use the same rule.
 - An observation pointer (for example to an interview transcript) shows where to look, not that the
   interpretation is sound.
 """

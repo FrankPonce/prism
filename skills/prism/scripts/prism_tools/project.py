@@ -145,7 +145,7 @@ def route(root: str) -> list:
         led = load_json(os.path.join(d, "ledger.json"))
         if not led.get("claims"):
             add("prism-analysis", "results exist but no claims are in the ledger", 72)
-        elif not ledger.validate(led, root).ok:
+        elif not ledger.validate(led, d).ok:
             add("prism-analysis", "the claim ledger fails validation", 85)
     reg = load_json(os.path.join(d, "gaps.json"))
     if reg.get("gaps"):
@@ -217,7 +217,8 @@ def gate(root: str, action: str, target: str = "") -> Report:
                                 "preflight, local smoke test and human approval first")
                     break
     elif action == "report":
-        rep = ledger.validate(load_json(os.path.join(d, "ledger.json")), root)
+        # Evidence paths in a ledger are relative to the ledger file's own directory (same as ledger-check).
+        rep = ledger.validate(load_json(os.path.join(d, "ledger.json")), d)
         for f in rep.findings:
             if f.severity == "error":
                 r.error("LEDGER_" + f.code, f.message, f.where)
