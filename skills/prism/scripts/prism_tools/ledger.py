@@ -15,6 +15,8 @@ Limits:
 from __future__ import annotations
 
 import os
+import re
+import unicodedata
 
 from .common import Report, is_sha256, load_json, sha256_file
 from .manifest import EVIDENCE_LEVELS
@@ -33,6 +35,86 @@ def _load_bib(path: str) -> dict:
     data = load_json(path)
     entries = data.get("entries", data) if isinstance(data, dict) else data
     return {e.get("key"): e for e in entries if isinstance(e, dict) and e.get("key")}
+
+
+SUPPORT = ("entails", "partial", "related-only", "contradicts", "not-checked")
+INDEPENDENCE = ("human", "different-model-family", "same-model-isolated", "same-session")
+STRONG_INDEPENDENCE = ("human", "different-model-family")
+_WS = re.compile(r"\s+")
+
+
+def _norm(text: str) -> str:
+    return _WS.sub(" ", unicodedata.normalize("NFKC", text or "")).strip().casefold()
+
+
+def _check_entailment(r: Report, ev: dict, claim: dict, base: str, where: str) -> None:
+    """Existence of a source is not support. Record the passage and a judgement of what it supports."""
+    support = ev.get("support")
+    if support is not None and support not in SUPPORT:
+        r.error("BAD_SUPPORT", f"support must be one of {SUPPORT}", where)
+        return
+    if support in (None, "not-checked"):
+        r.warn("SUPPORT_NOT_CHECKED", "nobody has judged whether the cited passage supports this claim", where)
+    elif support in ("related-only", "contradicts") and claim.get("status") in ("supported", "partially-supported"):
+        r.error("CITATION_DOES_NOT_SUPPORT", f"the cited passage is judged '{support}', yet the claim is marked "
+                f"{claim.get('status')}", where)
+    elif support == "entails" and not ev.get("quote"):
+        r.warn("NO_QUOTE", "support is judged 'entails' but the supporting passage is not recorded", where)
+    if support in ("entails", "partial") and not ev.get("checked_by"):
+        r.warn("SUPPORT_UNATTRIBUTED", "record who judged the support (and whether they saw the claim first)", where)
+    src = ev.get("source_text")
+    if src and ev.get("quote"):
+        full = os.path.join(base, src)
+        if not os.path.exists(full):
+            r.error("SOURCE_TEXT_MISSING", f"source text {src!r} not found", where)
+        else:
+            with open(full, encoding="utf-8", errors="replace") as fh:
+                if _norm(ev["quote"]) not in _norm(fh.read()):
+                    r.error("QUOTE_NOT_IN_SOURCE", "the quoted passage does not occur in the source text", where)
+
+
+def _check_epistemics(r: Report, claim: dict, cid: str, ids_all: set) -> None:
+    status = claim.get("status")
+    prov = claim.get("provenance")
+    if prov is not None and not (isinstance(prov, dict) and prov.get("author") and prov.get("created_at")):
+        r.error("BAD_PROVENANCE", "provenance needs at least author and created_at", cid)
+    unc = claim.get("uncertainty")
+    if isinstance(unc, dict) and "interval" in unc:
+        iv = unc["interval"]
+        if not (isinstance(iv, list) and len(iv) == 2 and all(isinstance(x, (int, float)) for x in iv)
+                and iv[0] <= iv[1]):
+            r.error("BAD_INTERVAL", "uncertainty.interval must be [low, high] with low <= high", cid)
+        elif not unc.get("method"):
+            r.warn("INTERVAL_METHOD", "say how the interval was computed (e.g. Wilson, bootstrap)", cid)
+    if claim.get("kind") == "quantitative" and status in ("supported", "partially-supported") and not unc:
+        r.warn("NO_UNCERTAINTY", "quantitative claim reports no uncertainty", cid)
+    contra = claim.get("contradicted_by") or []
+    for ref in contra:
+        if isinstance(ref, str) and ref.startswith("claim:") and ref[6:] not in ids_all:
+            r.error("UNKNOWN_CONTRADICTION", f"{ref} does not exist in this ledger", cid)
+    if contra and status == "supported" and not claim.get("contradiction_resolution"):
+        r.error("UNRESOLVED_CONTRADICTION", "claim has recorded contradicting evidence but is marked supported; "
+                "mark it contested or record how the contradiction was resolved", cid)
+    confs = claim.get("confirmations") or []
+    author = (prov or {}).get("author") if isinstance(prov, dict) else None
+    strong = []
+    for k, c in enumerate(confs):
+        where = f"{cid}.confirmations[{k}]"
+        if c.get("independence") not in INDEPENDENCE:
+            r.error("BAD_INDEPENDENCE", f"independence must be one of {INDEPENDENCE}", where)
+            continue
+        if c.get("outcome") == "failed" and status in ("supported", "partially-supported"):
+            r.error("FAILED_CONFIRMATION_IGNORED", "an independent confirmation failed but the claim stays supported",
+                    where)
+        if c.get("independence") == "same-model-isolated":
+            r.warn("NOT_FULLY_INDEPENDENT", "the same model in an isolated context shares training and biases; "
+                   "this is not fully independent confirmation", where)
+        if c.get("outcome") == "confirmed" and c.get("independence") in STRONG_INDEPENDENCE and \
+                (not author or c.get("by") != author):
+            strong.append(c)
+    if claim.get("evidence_level") == "independent-replication" and not strong:
+        r.error("WEAK_CONFIRMATION", "independent-replication needs a confirmed replication by a human or a "
+                "different model family, not the claim's author", cid)
 
 
 def validate(ledger: dict, base: str, results: dict | None = None, bibliography: dict | None = None) -> Report:
@@ -59,6 +141,7 @@ def validate(ledger: dict, base: str, results: dict | None = None, bibliography:
             r.error("BIBLIOGRAPHY_MISSING", "ledger names a bibliography that does not exist", bib_ref)
 
     ids = set()
+    ids_all = {c.get("id") for c in ledger.get("claims", []) if isinstance(c, dict)}
     counts = {s: 0 for s in STATUSES}
     for i, claim in enumerate(ledger.get("claims", [])):
         cid = claim.get("id") or f"claims[{i}]"
@@ -128,9 +211,11 @@ def validate(ledger: dict, base: str, results: dict | None = None, bibliography:
                                "nobody has recorded reading this source; structure is not verification", where)
                 if not ev.get("locator"):
                     r.warn("NO_LOCATOR", "citation has no page/section locator for the supporting passage", where)
+                _check_entailment(r, ev, claim, base, where)
             elif t == "observation":
                 if not ev.get("ref"):
                     r.error("BAD_EVIDENCE", "observation evidence needs a ref", where)
+        _check_epistemics(r, claim, cid, ids_all)
     if any(isinstance(e, dict) and e.get("type") == "result" for c in ledger.get("claims", [])
            for e in (c.get("evidence") or [])):
         num = check_claims(ledger, results)

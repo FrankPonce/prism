@@ -20,6 +20,12 @@ Commands
   gaps-next       recommend continue / redirect / terminate / escalate
   gaps-queries    print gap-conditioned literature search queries
   handoff         generate a RESUME HERE handoff markdown file
+  init / status / route / resume / gate      project-level PRISM (.prism/)
+  journal-append / journal-verify            hash-chained experiment journal
+  blind-open / -commit / -reveal / -check    commit-reveal blind assessments
+  inject-scan     flag prompt-injection patterns in untrusted material
+  mentor-*        PRISM MENTOR concept record and glossary
+  guardian-*      PRISM GUARDIAN preflight, estimate, log scan, watchdog (mock backend), health
 """
 from __future__ import annotations
 
@@ -30,7 +36,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from prism_tools import cost, dupes, freeze, gaps, handoff, hashing, ledger, manifest, numcheck  # noqa: E402
+from prism_tools import cli_ext, cost, dupes, freeze, gaps, handoff, hashing, ledger, manifest, numcheck  # noqa: E402
 from prism_tools.common import dump_json, load_json, write_json  # noqa: E402
 
 
@@ -123,11 +129,16 @@ def main(argv=None) -> int:
     s.add_argument("--repo")
     s.add_argument("--out", required=True)
 
+    cli_ext.register(sub)
+
     for sp in sub.choices.values():
         sp.add_argument("--json", action="store_true", help="machine-readable output")
     a = p.parse_args(argv)
 
     try:
+        handled = cli_ext.dispatch(a, _emit)
+        if handled is not None:
+            return handled
         if a.cmd == "hash":
             print(dump_json(hashing.hash_path(a.path, config=a.config)), end="")
             return 0
@@ -200,10 +211,10 @@ def main(argv=None) -> int:
                 fh.write(text)
             print(f"wrote {a.out}")
             return 0
-    except (cost.BudgetRefused, handoff.HandoffRefused) as exc:
+    except (cost.BudgetRefused, handoff.HandoffRefused, cli_ext.guardian.GuardianRefused) as exc:
         print(f"REFUSED: {exc}", file=sys.stderr)
         return 1
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, FileExistsError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     return 2
