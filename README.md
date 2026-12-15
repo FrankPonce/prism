@@ -4,7 +4,7 @@
 
 # PRISM v0.1
 
-**Protocol for Rigorous Investigation and Scientific Methodology**
+**Protocol for Rigorous Investigation and Scientific Methodology**<br>
 *Human-directed. AI-accelerated. Evidence-governed.*
 
 [![skills.sh](https://skills.sh/b/FrankPonce/prism)](https://skills.sh/frankponce/prism)
