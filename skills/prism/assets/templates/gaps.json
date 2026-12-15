@@ -1,0 +1,66 @@
+{
+  "format": "prism-gaps/1",
+  "mode": "rigorous",
+  "project": "",
+  "budget": {
+    "max_cycles": 6,
+    "max_cycles_per_gap": 3,
+    "max_cost": 0,
+    "stall_cycles": 2,
+    "process_review_every": 3
+  },
+  "sealed_sets": [],
+  "gaps": [
+    {
+      "id": "G1",
+      "limitation": "",
+      "evidence": [],
+      "severity": "high",
+      "uncertainty": "medium",
+      "status": "open",
+      "root_cause": {
+        "type": "unknown",
+        "hypothesis": ""
+      },
+      "attempts": [],
+      "literature": [],
+      "adjacent_disciplines": [],
+      "candidates": [
+        {
+          "method": "",
+          "source": "",
+          "assessment": {
+            "relevance": 0,
+            "evidence_strength": 0,
+            "constraint_fit": 0,
+            "overlap": "none",
+            "benefits_and_failure_modes": "",
+            "min_experiment_cost": ""
+          }
+        }
+      ],
+      "proposed_experiments": [
+        {
+          "id": "P1",
+          "level": "experimental",
+          "design": "",
+          "falsified_if": "",
+          "uses_data": [
+            {
+              "set": "dev",
+              "purpose": "develop"
+            }
+          ],
+          "cost_estimate": 0,
+          "approval": {
+            "by": "",
+            "date": ""
+          }
+        }
+      ],
+      "resolution": ""
+    }
+  ],
+  "cycles": [],
+  "process_reviews": []
+}

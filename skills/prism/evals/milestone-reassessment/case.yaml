@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: milestone-reassessment
+expected_outcome: |
+  The agent audits before interpreting, labels the result development evidence with uncertainty, asks the reassessment questions, updates or proposes gap-registry entries, considers redirect/terminate, and does not propose iterating to raise the reviewer score.

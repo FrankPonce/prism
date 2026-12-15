@@ -1,0 +1,10 @@
+{
+  "python_min": "3.10",
+  "modules": [],
+  "disk_path": ".",
+  "disk_free_gb": 20,
+  "memory_gb": 8,
+  "env_vars": [],
+  "credentials_expire_at": "",
+  "deadline_minutes": 120
+}

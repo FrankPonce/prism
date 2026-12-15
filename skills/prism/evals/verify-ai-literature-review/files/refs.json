@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "key": "smith2021",
+      "authors": [
+        "J. Smith",
+        "A. Rao"
+      ],
+      "title": "Spacing effects in primary-school vocabulary learning",
+      "year": 2021,
+      "venue": "Synthetic Journal of Learning"
+    },
+    {
+      "key": "okafor2019",
+      "authors": [
+        "C. Okafor",
+        "M. Lind"
+      ],
+      "title": "Retrieval practice across the lifespan",
+      "year": 2019,
+      "venue": "Synthetic Review of Memory"
+    },
+    {
+      "key": "varga2022",
+      "authors": [
+        "E. Varga"
+      ],
+      "title": "Interleaving and novices: a universal harm",
+      "year": 2022
+    }
+  ]
+}

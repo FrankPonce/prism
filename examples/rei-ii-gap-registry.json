@@ -1,0 +1,250 @@
+{
+  "format": "prism-gaps/1",
+  "mode": "rigorous",
+  "project": "REI II / Automata (HISTORICAL, sanitised; retrospective reconstruction - severities and levels are the reconstructor's judgement)",
+  "budget": {
+    "max_cycles": 6,
+    "max_cycles_per_gap": 3,
+    "max_cost": 50,
+    "stall_cycles": 2,
+    "process_review_every": 3
+  },
+  "sealed_sets": [
+    "GEN-1"
+  ],
+  "gaps": [
+    {
+      "id": "G-TRANSFER",
+      "limitation": "the evaluation cannot observe harmful procedure reuse: borrowed procedures could never return wrong answers",
+      "evidence": [
+        "transfer3/README.md@f18dcf8: TRANSFER-3 '0 wrong procedures tried' guaranteed by design",
+        "TRANSFER-3b seed 2: unverified structural reuse shipped 94/400 wrong"
+      ],
+      "severity": "high",
+      "uncertainty": "low",
+      "status": "resolved",
+      "root_cause": {
+        "type": "measurement",
+        "hypothesis": "design only let borrowed procedures order a complete checked search"
+      },
+      "attempts": [
+        {
+          "cycle": 1,
+          "summary": "TRANSFER-3b deceptive near-matches with source-case checkers",
+          "outcome": "94/400 wrong unverified; 0 wrong when verified against the new problem"
+        }
+      ],
+      "literature": [],
+      "candidates": [],
+      "proposed_experiments": [],
+      "resolution": "rule adopted: reuse only behind the target problem's verifier; TRANSFER-3c queued"
+    },
+    {
+      "id": "G-EXCLUSION",
+      "limitation": "unseen exclusion markers are silently dropped when parsing requests",
+      "evidence": [
+        "babel/README.md@22beab1: PLAN-1 and NEURO-1 wrong 6/6 each on unseen exclusion markers",
+        "MiniLM cosine including vs excluding 0.983; scores 0.8-0.99 for almost everything"
+      ],
+      "severity": "critical",
+      "uncertainty": "medium",
+      "status": "investigating",
+      "root_cause": {
+        "type": "architectural",
+        "hypothesis": "similarity grounding has no representation of polarity; a threshold cannot verify meaning"
+      },
+      "attempts": [
+        {
+          "cycle": 2,
+          "summary": "ground unknown spans to lexicon phrases with on-device encoder cosine similarity (C0 probe)",
+          "outcome": "uncalibrated, polarity-blind"
+        }
+      ],
+      "literature": [
+        {
+          "ref": "negation-scope detection in clinical NLP (to be verified)",
+          "discipline": "clinical NLP",
+          "stance": "method"
+        },
+        {
+          "ref": "probing studies reporting embedding insensitivity to negation (to be verified)",
+          "discipline": "NLP",
+          "stance": "negative"
+        }
+      ],
+      "adjacent_disciplines": [
+        "clinical NLP",
+        "formal semantics",
+        "program synthesis"
+      ],
+      "candidates": [
+        {
+          "method": "span and role tagger plus verification head on the frozen encoder",
+          "source": "BABEL-1 plan",
+          "assessment": {
+            "relevance": 3,
+            "evidence_strength": 1,
+            "constraint_fit": 3,
+            "overlap": "partial",
+            "benefits_and_failure_modes": "checks candidate meaning rather than closeness; may overfit implementer wording",
+            "min_experiment_cost": "CPU hours, no paid compute"
+          }
+        }
+      ],
+      "proposed_experiments": [
+        {
+          "id": "BABEL-1",
+          "level": "methodological",
+          "design": "numpy heads on frozen INT8 encoder hidden states, evaluated on minimal pairs and an independent paraphrase set",
+          "falsified_if": "verifier does not reject the polarity-flipped member of the minimal pairs",
+          "uses_data": [
+            {
+              "set": "babel-dev",
+              "purpose": "develop"
+            },
+            {
+              "set": "independent-paraphrase-v1",
+              "purpose": "confirm"
+            }
+          ],
+          "cost_estimate": 0
+        }
+      ]
+    },
+    {
+      "id": "G-SMART",
+      "limitation": "competence comes from implementer-written lexicons, schemas and rules; no measure of novel competence",
+      "evidence": [
+        "SESSION-STATE.md@2274142: owner question 'smart or just a good agent?' answered 'mostly a good agent so far'"
+      ],
+      "severity": "critical",
+      "uncertainty": "medium",
+      "status": "investigating",
+      "root_cause": {
+        "type": "methodological",
+        "hypothesis": "all evaluations were implementer-written, so they measured fit to the implementer's own coverage"
+      },
+      "attempts": [],
+      "literature": [],
+      "candidates": [],
+      "proposed_experiments": [
+        {
+          "id": "GEN-1-headline",
+          "level": "strategic",
+          "design": "custodian-held novel-competence benchmark as the headline measure; implementer never sees items",
+          "falsified_if": "n/a (measurement change); CONCEPT-2 judged by GEN-1 relation and domain classes",
+          "uses_data": [
+            {
+              "set": "GEN-1",
+              "purpose": "confirm"
+            }
+          ],
+          "approval": {
+            "by": "Frank",
+            "date": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G-LIQUID",
+      "limitation": "controllers collapse from about 0.95 on same-author streams to 0.42-0.50 on independent-author streams",
+      "evidence": [
+        "research report 4.17@198eb53: 94 label sequences in 250 training streams; author recoverable 0.57-0.62 vs chance 0.33; reset/shuffle state improves recurrent models 3-9 points"
+      ],
+      "severity": "high",
+      "uncertainty": "low",
+      "status": "escalated",
+      "root_cause": {
+        "type": "data",
+        "hypothesis": "templated single-author training data; recurrent state carries author structure"
+      },
+      "attempts": [
+        {
+          "cycle": 3,
+          "summary": "preregistered LIQUID CORTEX comparison of CfC LTC NCP GRU MLP EMA ESN controllers",
+          "outcome": "H0 fails; liquid advantage line closed"
+        }
+      ],
+      "literature": [],
+      "candidates": [],
+      "proposed_experiments": [
+        {
+          "id": "LIQUID-GEN",
+          "level": "methodological",
+          "design": "train on streams from new authors and evaluate on a sealed final set from a further author",
+          "falsified_if": "cross-author gap stays above 0.3 with multi-author training data",
+          "uses_data": [
+            {
+              "set": "gemini-train-streams",
+              "purpose": "develop"
+            },
+            {
+              "set": "fable-sealed-final",
+              "purpose": "confirm"
+            }
+          ]
+        }
+      ],
+      "resolution": ""
+    }
+  ],
+  "cycles": [
+    {
+      "n": 1,
+      "date": "2026-12-14T12:00:00Z",
+      "gaps_touched": [
+        "G-TRANSFER"
+      ],
+      "level": "experimental",
+      "cost": 0,
+      "implementer": "claude",
+      "audited_by": "astra",
+      "decision": "continue",
+      "severity_after": {
+        "G-TRANSFER": "low"
+      }
+    },
+    {
+      "n": 2,
+      "date": "2026-12-15T09:00:00Z",
+      "gaps_touched": [
+        "G-EXCLUSION"
+      ],
+      "level": "methodological",
+      "cost": 0,
+      "implementer": "claude",
+      "audited_by": "astra",
+      "decision": "continue",
+      "severity_after": {
+        "G-EXCLUSION": "critical"
+      }
+    },
+    {
+      "n": 3,
+      "date": "2026-12-15T10:00:00Z",
+      "gaps_touched": [
+        "G-LIQUID",
+        "G-SMART"
+      ],
+      "level": "strategic",
+      "cost": 0,
+      "implementer": "claude",
+      "audited_by": "astra",
+      "approved_by": "Frank",
+      "decision": "redirect",
+      "severity_after": {
+        "G-LIQUID": "high",
+        "G-SMART": "critical"
+      }
+    }
+  ],
+  "process_reviews": [
+    {
+      "cycle": 3,
+      "literature_coverage": "implementer's own writing dominates evaluation and literature",
+      "evaluation_bias": "same-author evaluation inflated scores (0.95 vs 0.42-0.50)",
+      "collaboration_bias": "one external reviewer family; add blind first assessments"
+    }
+  ]
+}

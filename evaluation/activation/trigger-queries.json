@@ -1,0 +1,102 @@
+[
+  {
+    "query": "my advisor wants a preregistration for the replication study before we touch the data, can you help draft hypotheses and the analysis plan",
+    "should_trigger": true,
+    "skill": "prism-plan"
+  },
+  {
+    "query": "we got 94 failures out of 400 on the new reuse arm, how do I report that with a proper interval and is it significant vs the verified arm",
+    "should_trigger": true,
+    "skill": "prism-analysis"
+  },
+  {
+    "query": "chatgpt wrote my lit review and I'm scared some of the papers are made up, can you check every reference in refs.bib against the claims",
+    "should_trigger": true,
+    "skill": "prism-literature"
+  },
+  {
+    "query": "Astra sent an audit of commit 7359847, she says the GEN-1 runner leaks item text into logs, can you check her claim before we act on it",
+    "should_trigger": true,
+    "skill": "prism-audit"
+  },
+  {
+    "query": "rerun the PLAN-1 numbers at e309495 and at HEAD and tell me if anything drifted",
+    "should_trigger": true,
+    "skill": "prism-reproduce"
+  },
+  {
+    "query": "the exclusion-marker fix didn't help again, third attempt. are we on the wrong track? should we pivot?",
+    "should_trigger": true,
+    "skill": "prism-recursive"
+  },
+  {
+    "query": "I don't really get why we used a cluster bootstrap instead of a normal one, explain like I'm a master's student",
+    "should_trigger": true,
+    "skill": "prism-mentor"
+  },
+  {
+    "query": "spin up two A100s on verda for the DPO run tonight, budget is maybe 10 dollars",
+    "should_trigger": true,
+    "skill": "prism-guardian"
+  },
+  {
+    "query": "draft the results section of the thesis chapter from our experiments, I submit friday",
+    "should_trigger": true,
+    "skill": "prism-report"
+  },
+  {
+    "query": "I'm a historian looking at how 1950s Finnish school inspection reports describe feedback, how should I structure the research",
+    "should_trigger": true,
+    "skill": "prism"
+  },
+  {
+    "query": "we're starting a new research project on on-device intent parsing with claude and another agent auditing, set it up properly",
+    "should_trigger": true,
+    "skill": "prism"
+  },
+  {
+    "query": "fix the failing gradle build in core/domain, kotlin compile error on line 212",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "write a python function that computes the mean of a list",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "translate this email to my landlord into finnish",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "make the acrylic card in the settings screen less transparent",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "what's the capital of australia",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "rename the variable cost to total_cost across the repo",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "summarise this news article about the election for me",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "set up a github action that runs pytest on push",
+    "should_trigger": false,
+    "skill": null
+  },
+  {
+    "query": "how many tokens does claude's context window hold",
+    "should_trigger": false,
+    "skill": null
+  }
+]

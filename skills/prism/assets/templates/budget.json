@@ -1,0 +1,6 @@
+{
+  "currency": "USD",
+  "cap": 0,
+  "warn_fraction": 0.8,
+  "require_approval_above": 0
+}

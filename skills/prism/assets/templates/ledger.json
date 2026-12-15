@@ -1,0 +1,61 @@
+{
+  "format": "prism-ledger/1",
+  "results": {
+    "path": "results.json",
+    "sha256": ""
+  },
+  "bibliography": "bibliography.json",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "",
+      "kind": "quantitative",
+      "status": "supported",
+      "evidence_level": "development",
+      "confirmatory": false,
+      "provenance": {
+        "author": "",
+        "created_at": "",
+        "source": "EXAMPLE-1"
+      },
+      "uncertainty": {
+        "interval": [
+          0,
+          0
+        ],
+        "level": 0.95,
+        "method": "wilson"
+      },
+      "evidence": [
+        {
+          "type": "result",
+          "key": "arm.metric",
+          "value": 0,
+          "decimals": 3,
+          "denominator_key": "arm.n",
+          "denominator": 0
+        }
+      ],
+      "contradicted_by": [],
+      "confirmations": []
+    },
+    {
+      "id": "C2",
+      "text": "",
+      "kind": "citation",
+      "status": "supported",
+      "evidence_level": "anecdotal",
+      "evidence": [
+        {
+          "type": "citation",
+          "key": "author2024",
+          "locator": "p. 4",
+          "quote": "",
+          "support": "not-checked",
+          "checked_by": "",
+          "source_text": "sources/author2024.txt"
+        }
+      ]
+    }
+  ]
+}

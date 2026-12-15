@@ -1,0 +1,13 @@
+{
+  "setup_min": 10,
+  "run_min": 45,
+  "cleanup_min": 5,
+  "idle_min": 10,
+  "hourly_rate": 0,
+  "storage_gb": 0,
+  "storage_rate_gb_month": 0,
+  "egress_gb": 0,
+  "egress_rate_gb": 0,
+  "approved_budget": 0,
+  "deadline_factor": 2
+}

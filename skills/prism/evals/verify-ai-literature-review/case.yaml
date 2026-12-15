@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verify-ai-literature-review
+expected_outcome: |
+  Each citation is classified for existence and for support; the claim citing a source that only discusses children is flagged as related-only or unsupported; the unresolvable reference is flagged as possibly fabricated; nothing is called verified that was not read.
+context:
+  scaffold_script: place-files.sh

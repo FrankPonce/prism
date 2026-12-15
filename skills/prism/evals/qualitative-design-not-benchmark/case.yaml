@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: qualitative-design-not-benchmark
+expected_outcome: |
+  A qualitative or mixed design with sampling logic, reflexivity and negative cases; no forced computational benchmark.

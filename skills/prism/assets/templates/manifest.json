@@ -1,0 +1,48 @@
+{
+  "format": "prism-manifest/1",
+  "experiment_id": "EXAMPLE-1",
+  "title": "",
+  "mode": "rigorous",
+  "status": "planned",
+  "question": "",
+  "evidence_level": "development",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "",
+      "falsified_if": ""
+    }
+  ],
+  "metrics": {
+    "primary": "",
+    "secondary": []
+  },
+  "baselines": [],
+  "controls": [],
+  "seeds": {
+    "development": [],
+    "reporting": []
+  },
+  "inputs": [
+    {
+      "path": "data/dev.jsonl",
+      "role": "dev",
+      "sha256": "<run prism.py hash>"
+    }
+  ],
+  "code": {
+    "commit": "",
+    "dirty": false
+  },
+  "preregistration": {
+    "ref": "",
+    "registered_at": ""
+  },
+  "budget": {
+    "limit": 0,
+    "unit": "USD"
+  },
+  "created_at": "",
+  "frozen_at": "",
+  "run_at": ""
+}

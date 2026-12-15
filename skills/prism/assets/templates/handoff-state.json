@@ -1,0 +1,18 @@
+{
+  "project": "",
+  "where_to_work": "",
+  "read_first": [],
+  "current_direction": "",
+  "next_steps": [],
+  "owner_actions": [],
+  "in_flight": [],
+  "rules": [],
+  "lessons": [],
+  "verify_commands": [],
+  "artifacts": {
+    "ledger": ".prism/ledger.json",
+    "gaps": ".prism/gaps.json",
+    "cost_ledger": ".prism/cost.csv",
+    "budget": ".prism/budget.json"
+  }
+}
