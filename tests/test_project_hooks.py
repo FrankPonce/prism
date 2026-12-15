@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Project-level orchestration: protocol routing/chaining, gates, compaction recovery, cross-session
 continuity and the Claude Code hook adapter (driven with synthetic hook payloads, no Claude Code needed)."""
 import json

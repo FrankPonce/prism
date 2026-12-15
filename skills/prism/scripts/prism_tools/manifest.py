@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Experiment manifest: one JSON file that says what was run, on what, under which plan.
 
 The manifest is the anchor that the claim ledger, freeze lock, cost ledger and handoff point at.

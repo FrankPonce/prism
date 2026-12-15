@@ -1,7 +1,7 @@
 ---
 name: prism-audit
 description: PRISM adversarial audit and multi-agent collaboration - independently check another agent's (or your own earlier) research claims against artifacts, try to break results with controls, ablations and corrupted inputs, collect blind initial assessments before discussion, resolve disagreements by evidence and escalate to the human. Use when asked to review, audit, critique or sanity-check research, results, a paper draft or an experiment; when setting up roles between several agents (strategist, engineer, auditor, evaluator); or before reporting any finding. Part of the PRISM suite; invoke directly as /prism-audit.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

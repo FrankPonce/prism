@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """PRISM command-line utilities (Python 3.9+, standard library only).
 
 Run `python scripts/prism.py <command> --help`. Every checking command prints a PASS/FAIL report

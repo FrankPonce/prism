@@ -5,7 +5,7 @@
 
 PRISM is a portable [Agent Skills](https://agentskills.io/specification) suite for doing research with AI agents without fooling yourself. It works across disciplines, including qualitative, historical and field research, not only machine learning. The human research director decides the question, scope, spending and publication. Agents plan, build, run and check. Every claim is traced to its evidence, and evidence outranks agent consensus.
 
-> **Status:** v0.1, development evidence only. The deterministic tooling is tested (132 tests, which corrupt artifacts on purpose). **Whether PRISM improves research outcomes is untested.** A preregistered comparison against no skill, against unstructured multi-agent work and against ARIS is in [evaluation/PREREGISTRATION.md](evaluation/PREREGISTRATION.md). It has not been run. PRISM is not novel in having multi-agent review, recursive loops, literature review or auditing; see [COMPETITIVE-ANALYSIS.md](COMPETITIVE-ANALYSIS.md).
+> **Status:** v0.1, development evidence only. The deterministic tooling is tested (138 tests, which corrupt artifacts on purpose, plus licensing checks). **Whether PRISM improves research outcomes is untested.** A preregistered comparison against no skill, against unstructured multi-agent work and against ARIS is in [evaluation/PREREGISTRATION.md](evaluation/PREREGISTRATION.md). It has not been run. PRISM is not novel in having multi-agent review, recursive loops, literature review or auditing; see [COMPETITIVE-ANALYSIS.md](COMPETITIVE-ANALYSIS.md).
 
 ## What is in it
 
@@ -70,4 +70,4 @@ Requires Python 3.9+ (standard library only). The suite also passes on 3.7.9 and
 
 ## Licence and citation
 
-Licence: **not yet chosen**. See [LICENSE-DECISION.md](LICENSE-DECISION.md). Citation metadata: [CITATION.cff](CITATION.cff).
+Licensed under the [Apache License 2.0](LICENSE) (SPDX: `Apache-2.0`). Attribution notices: [NOTICE](NOTICE). Every skill folder in the distributable ZIP carries its own copy of `LICENSE` and `NOTICE`, so a single installed skill still satisfies the licence's redistribution terms. Decision record and dependency check: [LICENSE-DECISION.md](LICENSE-DECISION.md). Citation metadata: [CITATION.cff](CITATION.cff).

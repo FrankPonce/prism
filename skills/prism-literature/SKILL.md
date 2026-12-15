@@ -1,7 +1,7 @@
 ---
 name: prism-literature
 description: PRISM literature protocol - find, read and verify sources, including gap-driven searches conditioned on a project's current empirical limitations, adjacent disciplines, contradicting evidence and negative results; check that each cited source exists AND that the cited passage actually supports the claim. Use when the user wants a literature review, related work, a check of an AI-generated reference list or summary, "has anyone done X", methods to fix a specific failure, or citation verification. Part of the PRISM suite; invoke directly as /prism-literature.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

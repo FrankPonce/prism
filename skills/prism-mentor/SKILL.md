@@ -1,7 +1,7 @@
 ---
 name: prism-mentor
 description: PRISM MENTOR pedagogical transparency - keep the human researcher an active, learning participant by explaining newly introduced paradigms, algorithms, experimental methods and statistical techniques at the moments they matter (new method, consequential decision, surprising result, change of direction), at Expert, Researcher, Student or Tutor depth, with a project-local record of what was explained, optional comprehension questions and a glossary. Use when the user asks "why this method", "explain", "teach me", "what does this result mean", sets a learning mode, or when PRISM routes a pending explanation. Part of the PRISM suite; invoke directly as /prism-mentor.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

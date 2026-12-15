@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Train/test duplicate detection, with planted leaks and a demonstration of its blind spot."""
 import json
 import unittest

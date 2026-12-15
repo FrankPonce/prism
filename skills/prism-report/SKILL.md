@@ -1,7 +1,7 @@
 ---
 name: prism-report
 description: PRISM reporting, publication readiness and handoff - write up findings strictly from the claim ledger with evidence levels, uncertainty, negative results, deviations and specific limitations; disclose AI assistance; run mechanical report and publication gates; and produce RESUME HERE handoffs and audit handoffs for the next session or an independent auditor. Use when drafting a paper, report, thesis chapter, README results section, abstract, poster or status update; before submitting or publishing anything; or when ending a work session. Part of the PRISM suite; invoke directly as /prism-report.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

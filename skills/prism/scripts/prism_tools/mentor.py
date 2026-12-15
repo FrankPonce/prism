@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """PRISM MENTOR: a project-local record of explained concepts, explanation triggers and a glossary.
 
 The record (`mentor.json`) lists each methodology, algorithm, paradigm or statistical technique that was

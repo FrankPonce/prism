@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """PRISM GUARDIAN: resource-safe experimental execution (provider-agnostic, with a mock backend).
 
 Lifecycle of a guarded run (each phase needs the previous one):

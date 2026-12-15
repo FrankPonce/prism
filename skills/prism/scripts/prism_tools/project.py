@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Project-level PRISM state: init, routing (which specialist protocol next), gates and resume briefs.
 
 A project enables PRISM with `prism.py init`, which creates `.prism/` in the project root:

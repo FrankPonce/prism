@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Epistemic claim states, citation entailment, blind commit-reveal, journal chain, injection scan, MENTOR."""
 import json
 import os

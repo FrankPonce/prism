@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Commit-reveal for blind initial assessments (reduces and exposes cross-agent anchoring).
 
 Procedure: every assessor (agent or human) writes an independent assessment file *before* seeing

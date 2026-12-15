@@ -1,7 +1,7 @@
 ---
 name: prism-recursive
 description: PRISM recursive research protocol - at each experimental milestone, audit the evidence, reassess what blocks progress, update a structured research gap registry, run gap-driven literature discovery, choose experimental, methodological or strategic refinement, and decide to continue, redirect, terminate or escalate within explicit iteration and cost budgets. Use when a milestone or experiment has finished, results are disappointing or surprising, progress has stalled, the user asks "what next", "are we on the right track", "should we pivot or stop", or a gap registry (.prism/gaps.json) exists. Part of the PRISM suite; invoke directly as /prism-recursive.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

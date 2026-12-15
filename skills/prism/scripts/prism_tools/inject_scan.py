@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Prompt-injection scanner for untrusted research material (papers, READMEs, datasets, imported skills).
 
 Flags text that addresses an AI agent rather than a human reader, hidden Unicode that a human would not

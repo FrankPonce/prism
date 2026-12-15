@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Build a deterministic ZIP of the PRISM skill suite: dist/prism-skills-v<version>.zip.
 
-Contents: the ten skill folders (without evals/ and caches), plus the platform adapters under
-`_platforms/`, README, PROVENANCE, LICENSE-DECISION and CITATION. Timestamps and ordering are fixed,
+Contents: the ten skill folders (without evals/ and caches), each with its own copy of LICENSE
+(Apache-2.0, unmodified) and NOTICE so a single installed skill still carries the licence; the platform
+adapters under `_platforms/` (also with LICENSE and NOTICE); and LICENSE, NOTICE, README, PROVENANCE,
+LICENSE-DECISION, CITATION and COMPETITIVE-ANALYSIS under `_prism/`. Timestamps and ordering are fixed,
 so the same tree always produces the same bytes and SHA-256 (printed at the end).
 Extracting into a skills directory puts each skill folder at the top level, as hosts expect.
 """
@@ -18,7 +22,8 @@ from prism_tools import __version__  # noqa: E402
 FIXED_TIME = (2026, 12, 15, 0, 0, 0)
 SKIP_DIRS = {"evals", "__pycache__", ".pytest_cache"}
 SKIP_EXT = (".pyc",)
-EXTRA = ["README.md", "PROVENANCE.md", "LICENSE-DECISION.md", "CITATION.cff", "COMPETITIVE-ANALYSIS.md"]
+LEGAL = ["LICENSE", "NOTICE"]
+EXTRA = ["LICENSE", "NOTICE", "README.md", "PROVENANCE.md", "LICENSE-DECISION.md", "CITATION.cff", "COMPETITIVE-ANALYSIS.md"]
 
 
 def entries():
@@ -35,12 +40,16 @@ def entries():
                     continue
                 full = os.path.join(dirpath, f)
                 out.append((full, os.path.relpath(full, skills).replace(os.sep, "/")))
+        for f in LEGAL:
+            out.append((os.path.join(ROOT, f), f"{name}/{f}"))
     plat = os.path.join(ROOT, "platforms")
     for dirpath, dirnames, filenames in os.walk(plat):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         for f in sorted(filenames):
             full = os.path.join(dirpath, f)
             out.append((full, "_platforms/" + os.path.relpath(full, plat).replace(os.sep, "/")))
+    for f in LEGAL:
+        out.append((os.path.join(ROOT, f), f"_platforms/{f}"))
     for f in EXTRA:
         out.append((os.path.join(ROOT, f), "_prism/" + f))
     return sorted(out, key=lambda x: x[1])

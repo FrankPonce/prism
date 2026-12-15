@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Cost and resource tracking: an append-only CSV ledger checked against a budget.
 
 Ledger columns: timestamp, run_id, resource, quantity, unit, cost, currency, estimate, approved_by, note

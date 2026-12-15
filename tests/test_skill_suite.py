@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Static tests of the skill suite: Agent Skills spec conformance, progressive-disclosure budgets, link
 integrity, templates, the historical example, and a deterministic *proxy* for activation.
 

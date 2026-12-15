@@ -1,0 +1,14 @@
+PRISM - Protocol for Rigorous Investigation and Scientific Methodology
+Copyright 2026 Frank Mediavilla Ponce
+
+This product is licensed under the Apache License, Version 2.0
+(see the LICENSE file).
+
+Developed with AI assistance (Anthropic Claude as implementer; an
+independent AI auditor, "Astra", for review). All content was reviewed
+under the direction of the copyright holder.
+
+This product contains no third-party source code, text or data.
+Ideas from other research-agent projects and papers are cited, not
+copied; see COMPETITIVE-ANALYSIS.md. The Python utilities depend only
+on the Python standard library, which is not redistributed here.

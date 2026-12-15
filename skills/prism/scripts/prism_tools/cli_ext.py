@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Command-line registration for the project, journal, blind, injection, MENTOR and GUARDIAN commands."""
 from __future__ import annotations
 

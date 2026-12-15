@@ -1,7 +1,7 @@
 ---
 name: prism
 description: PRISM core research methodology and orchestrator (Protocol for Rigorous Investigation and Scientific Methodology). Use whenever the user is doing research with AI help - planning a study, forming hypotheses, reviewing literature, designing or running experiments, analysing results, auditing another agent's work, reproducing a finding, deciding whether to continue or change direction, or writing up - in any discipline including qualitative, historical and archival, humanities and field research, or asks how to structure a research project. Also use when a project contains a .prism/ folder, when the user mentions preregistration, held-out or sealed data, claims and evidence, reproducibility, research budgets or cloud compute for experiments. Selects and chains the PRISM specialist skills; can be invoked explicitly as /prism.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 compatibility: Portable Agent Skill. Optional scripts need Python 3.9+ standard library only; no network access required.
 metadata:
   version: "0.1.0"

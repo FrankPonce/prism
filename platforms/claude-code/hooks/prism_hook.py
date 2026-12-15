@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Claude Code hook adapter for PRISM (platform-specific; the skills themselves do not depend on it).
 
 Events handled (configure in .claude/settings.json, see ../settings.example.json):

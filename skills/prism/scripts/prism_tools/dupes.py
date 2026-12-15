@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Exact (and normalised-exact) train/test duplicate detection.
 
 Reads records from .jsonl (optionally one field), .csv (optionally one column) or plain text (one record

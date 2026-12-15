@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Structured handoff generation: a RESUME HERE file another session (or person) can start from cold.
 
 Input: a small state JSON written by the agent (what to read, what is running, what is next, which

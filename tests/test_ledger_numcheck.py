@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Claim ledger and numeric reproducibility checks with wrong numbers, missing evidence and fake citations.
 
 Numbers echo sanitised historical results (labelled in tutorials/): the PLAN-1 raw-lexicon ablation was

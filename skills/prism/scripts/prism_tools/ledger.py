@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Claim-to-evidence ledger validation.
 
 Every claim a report makes gets a row: what is claimed, how strong the evidence is, and pointers to

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Hashing and frozen-artifact checks, exercised with deliberately corrupted artifacts."""
 import json
 import os

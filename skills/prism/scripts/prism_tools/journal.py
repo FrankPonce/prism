@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Append-only experiment journal: a hash-chained JSON Lines file.
 
 Each entry stores the hash of the previous entry, so editing, deleting or reordering any past entry

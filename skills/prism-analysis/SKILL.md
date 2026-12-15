@@ -1,7 +1,7 @@
 ---
 name: prism-analysis
 description: PRISM data collection and analysis - collect data under a frozen plan, check train/test overlap, compute effect sizes with honest uncertainty (Wilson intervals, clustered bootstrap, multiple-comparison correction), code qualitative material with an audit trail, and turn results into ledger claims whose numbers are mechanically checked against the results file. Use when the user has results to analyse (for example k failures out of n), asks whether a difference is significant or needs a confidence interval, wants to compare systems or conditions, codes interviews or texts, or is about to write numbers into a report. Part of the PRISM suite; invoke directly as /prism-analysis.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """GUARDIAN failure scenarios on the mock backend: no real provider is contacted."""
 import datetime as dt
 import os

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Experiment manifest creation and validation against broken manifests."""
 import copy
 import unittest

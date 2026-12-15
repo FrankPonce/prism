@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Dataset and configuration hashing.
 
 What it does: gives a content fingerprint so two people can confirm they used the same bytes.

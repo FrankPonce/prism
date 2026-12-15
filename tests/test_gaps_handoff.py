@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Gap registry guard-rails (budgets, approvals, sealed data, stalls) and handoff generation."""
 import copy
 import os

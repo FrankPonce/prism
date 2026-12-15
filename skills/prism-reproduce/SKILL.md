@@ -1,7 +1,7 @@
 ---
 name: prism-reproduce
 description: PRISM reproduction protocol - freeze artifacts before a reporting run, then reproduce a reported finding from its recorded commit, data hashes, config and seeds, compare every number against the claim ledger, and record drift as a finding. Use when asked to reproduce, replicate or rerun a result (your own, a colleague's, a paper's), to check whether a refactor or a later commit (HEAD) changed or drifted frozen numbers, to prepare a confirmatory run, or before publishing. Part of the PRISM suite; invoke directly as /prism-reproduce.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Research gap registry for bounded recursive research (see references/recursive-research.md).
 
 The registry is a JSON file listing what currently blocks progress, the evidence for each limitation,

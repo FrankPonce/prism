@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Shared helpers for the PRISM utilities (standard library only).
 
 Every checker returns a Report: a list of findings with a severity. "error" means the

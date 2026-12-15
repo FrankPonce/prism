@@ -1,7 +1,7 @@
 ---
 name: prism-plan
 description: PRISM research planning - turn an idea into a falsifiable question and hypotheses, pick a design that fits the discipline, choose fair baselines and controls, size the study, and preregister before data. Use when the user has a research idea, asks "how should I test this", wants a study or experiment designed, needs baselines, a power analysis, a sampling plan, or a preregistration, in any field (lab, field, clinical, computational, qualitative, humanities). Part of the PRISM suite; invoke directly as /prism-plan.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

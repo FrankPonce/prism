@@ -71,12 +71,13 @@
       ],
       "id": "G4",
       "limitation": "licence not chosen, so the suite cannot be published or reused",
+      "resolution": "Apache-2.0 chosen by the owner 2026-12-15; LICENSE (official text, hash-checked), NOTICE, SPDX headers, metadata and ZIP updated; tests/test_licensing.py",
       "root_cause": {
         "hypothesis": "owner decision",
         "type": "feasibility"
       },
       "severity": "high",
-      "status": "escalated",
+      "status": "resolved",
       "uncertainty": "low"
     }
   ],

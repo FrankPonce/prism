@@ -1,7 +1,7 @@
 ---
 name: prism-guardian
 description: PRISM GUARDIAN resource-safe experimental execution - preflight environment, hardware, storage and memory; estimate runtime and full cost (including storage and idle billing); get human spending approval; smoke-test locally and then remotely; run under an independent watchdog with hard limits and heartbeats; detect OOM, NaN and missing checkpoints; delete all billable resources, verify with the provider that nothing still bills, and only then disarm; reconcile costs. Use whenever an experiment rents GPUs or cloud machines, costs money, runs longer than about 20 minutes, or needs a watchdog, a budget or cleanup. Part of the PRISM suite; invoke directly as /prism-guardian.
-license: See LICENSE in the PRISM repository (licence pending owner decision)
+license: Apache-2.0 (LICENSE and NOTICE are bundled in the distribution)
 metadata:
   suite: prism
   version: "0.1.0"

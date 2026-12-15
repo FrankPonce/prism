@@ -5,7 +5,7 @@
         {
           "key": "tests.run",
           "type": "result",
-          "value": 132
+          "value": 138
         },
         {
           "key": "tests.failures",
@@ -27,7 +27,7 @@
         "source": "tools/self_results.py"
       },
       "status": "supported",
-      "text": "All 132 unit tests pass on Python 3.12",
+      "text": "All 138 unit tests pass on Python 3.12",
       "uncertainty": {
         "qualitative": "deterministic tests; covers only failure modes the implementer thought of"
       }
@@ -92,6 +92,6 @@
   "format": "prism-ledger/1",
   "results": {
     "path": "self-results.json",
-    "sha256": "1d3f921bc54997c38addc88f7bd095eed6f8a5ad49fc21e12a80d877b643eb4c"
+    "sha256": "f2b41c5f22ad8e685de42dcbdc297742a2e73d904a0f8cc895d65d1fa34af88d"
   }
 }

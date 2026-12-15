@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Frozen-artifact integrity: write a lock file of hashes, later check nothing changed.
 
 Use: freeze the code commit, scorer, configs and evaluation inputs *before* the reporting run;

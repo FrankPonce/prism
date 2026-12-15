@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Frank Mediavilla Ponce
 """Cost tracking: over-cap spend, self-approval, overruns and malformed rows."""
 import unittest
 
