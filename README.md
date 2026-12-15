@@ -1,11 +1,28 @@
+<div align="center">
+
+<img src="assets/banner.svg" alt="PRISM: Protocol for Rigorous Investigation and Scientific Methodology. Human-directed. AI-accelerated. Evidence-governed." width="100%">
+
 # PRISM v0.1
 
-**Protocol for Rigorous Investigation and Scientific Methodology.**
+**Protocol for Rigorous Investigation and Scientific Methodology**
 *Human-directed. AI-accelerated. Evidence-governed.*
+
+[![skills.sh](https://skills.sh/b/FrankPonce/prism)](https://skills.sh/frankponce/prism)
+![Status](https://img.shields.io/badge/status-v0.1%20·%20untested%20on%20outcomes-a5b4fc?style=for-the-badge&labelColor=0d1117)
+![Evidence](https://img.shields.io/badge/every%20claim-evidence--labelled-5fd4a8?style=for-the-badge&labelColor=0d1117)
+![Skills](https://img.shields.io/badge/Agent%20Skills-10%20skills-e6edf3?style=for-the-badge&labelColor=0d1117)
+![Python](https://img.shields.io/badge/tools-Python%20stdlib%20·%20140%20tests-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=0d1117)
+![License](https://img.shields.io/badge/license-Apache--2.0-9da7b3?style=for-the-badge&labelColor=0d1117)
+
+[**🧩 What is in it**](#what-is-in-it) · [**🔁 How it works**](#how-it-works) · [**📦 Install**](#install) · [**🚀 Use**](#use) · [**🧪 Tests**](#tests) · [**⚠️ Limits**](#limits-stated-plainly) · [**🎓 Tutorials**](tutorials/)
+
+</div>
+
+---
 
 PRISM is a portable [Agent Skills](https://agentskills.io/specification) suite for doing research with AI agents without fooling yourself. It works across disciplines, including qualitative, historical and field research, not only machine learning. The human research director decides the question, scope, spending and publication. Agents plan, build, run and check. Every claim is traced to its evidence, and evidence outranks agent consensus.
 
-> **Status:** v0.1, development evidence only. The deterministic tooling is tested (138 tests, which corrupt artifacts on purpose, plus licensing checks). **Whether PRISM improves research outcomes is untested.** A preregistered comparison against no skill, against unstructured multi-agent work and against ARIS is in [evaluation/PREREGISTRATION.md](evaluation/PREREGISTRATION.md). It has not been run. PRISM is not novel in having multi-agent review, recursive loops, literature review or auditing; see [COMPETITIVE-ANALYSIS.md](COMPETITIVE-ANALYSIS.md).
+> **Status:** v0.1, development evidence only. The deterministic tooling is tested (140 tests, which corrupt artifacts on purpose, plus licensing checks). **Whether PRISM improves research outcomes is untested.** A preregistered comparison against no skill, against unstructured multi-agent work and against ARIS is in [evaluation/PREREGISTRATION.md](evaluation/PREREGISTRATION.md). It has not been run. PRISM is not novel in having multi-agent review, recursive loops, literature review or auditing; see [COMPETITIVE-ANALYSIS.md](COMPETITIVE-ANALYSIS.md).
 
 ## What is in it
 
@@ -23,6 +40,15 @@ PRISM is a portable [Agent Skills](https://agentskills.io/specification) suite f
 | Where each practice came from (historical vs new) | [PROVENANCE.md](PROVENANCE.md) |
 | Evaluation protocol (not run) and activation queries | [evaluation/](evaluation/) |
 | Longer-term research proposals | [ROADMAP.md](ROADMAP.md) |
+| README media, generated from code | [assets/make_media.py](assets/make_media.py) |
+
+## How it works
+
+<img src="assets/research-cycle.svg" alt="The PRISM research cycle: plan, run, analyse, audit, reassess and decide, around a human research director." width="100%">
+
+Each milestone goes through an independent audit, a reassessment and an update of the gap registry, then ends in a decision to continue, redirect, terminate or escalate. Iteration and cost budgets, stall and duplicate detection, the ban on tuning against sealed sets, and human approval for strategic changes are enforced by `gaps-check` and `gaps-next`, not left to good intentions. Protocol: [recursive-research.md](skills/prism/references/recursive-research.md).
+
+<img src="assets/evidence-levels.svg" alt="Evidence levels from anecdotal to independent replication." width="100%">
 
 ## Install
 

@@ -70,6 +70,12 @@ class NumcheckTests(TempDirCase):
         self.assertEqual(len(flagged), 1, flagged)
         self.assertIn("37.5%", flagged[0])
 
+    def test_report_scan_ignores_markup_urls_and_inline_code(self):
+        text = ('<img src="a.svg" width="100%">\n![b](https://img.shields.io/badge/x-139%20tests-3776AB)\n'
+                'Run `prism.py --max-minutes 90`. Unbacked: 0.77\n')
+        rep = numcheck.scan_report(text, {"claims": []})
+        self.assertEqual([f.message for f in rep.findings], ["'0.77' matches no value in the claim ledger"])
+
     def test_report_scan_number_formats(self):
         led = {"claims": [claim("C1", 1471), claim("C2", 0.983)]}
         rep = numcheck.scan_report("1,471 events; cosine 0,983 (decimal comma)", led)

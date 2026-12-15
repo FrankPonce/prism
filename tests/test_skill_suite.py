@@ -191,3 +191,18 @@ class ZipBuild(unittest.TestCase):
             self.assertIn(f"{s}/SKILL.md", names)
         self.assertFalse([n for n in names if "/evals/" in n or n.endswith(".pyc")])
         self.assertIn("prism/scripts/prism.py", names)
+
+
+class Media(unittest.TestCase):
+    def test_media_regenerates_identically_and_is_valid_svg(self):
+        import importlib.util
+        import xml.dom.minidom
+        spec = importlib.util.spec_from_file_location("make_media", os.path.join(ROOT, "assets", "make_media.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for name, fn in (("banner.svg", mod.banner), ("logo.svg", mod.logo), ("research-cycle.svg", mod.cycle),
+                         ("evidence-levels.svg", mod.evidence)):
+            text = fn()
+            xml.dom.minidom.parseString(text)
+            self.assertEqual(text, read(os.path.join(ROOT, "assets", name)), f"{name} is stale: run make_media.py")
+            self.assertNotIn("<script", text)

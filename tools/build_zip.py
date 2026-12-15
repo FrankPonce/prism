@@ -23,7 +23,8 @@ FIXED_TIME = (2026, 12, 15, 0, 0, 0)
 SKIP_DIRS = {"evals", "__pycache__", ".pytest_cache"}
 SKIP_EXT = (".pyc",)
 LEGAL = ["LICENSE", "NOTICE"]
-EXTRA = ["LICENSE", "NOTICE", "README.md", "PROVENANCE.md", "LICENSE-DECISION.md", "CITATION.cff", "COMPETITIVE-ANALYSIS.md"]
+EXTRA = ["LICENSE", "NOTICE", "README.md", "assets/banner.svg", "assets/logo.svg", "assets/research-cycle.svg",
+         "assets/evidence-levels.svg", "PROVENANCE.md", "LICENSE-DECISION.md", "CITATION.cff", "COMPETITIVE-ANALYSIS.md"]
 
 
 def entries():

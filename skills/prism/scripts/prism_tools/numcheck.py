@@ -27,6 +27,7 @@ from .common import Report, get_path
 NUMBER_RE = re.compile(r"(?<![\w.])[-+]?\d+(?:[.,]\d+)*(?:\.\d+)?(?:\s*%)?(?![\w])")
 FRACTION_RE = re.compile(r"(?<![\w.])(\d+)\s*/\s*(\d+)(?![\w.])")
 FENCE_RE = re.compile(r"```.*?```", re.S)
+MARKUP_RE = re.compile(r"<[^>\n]+>|https?://[^\s)\]>\"']+|`[^`\n]*`")
 
 
 def _close(reported: float, actual: float, ev: dict) -> tuple[bool, str]:
@@ -114,7 +115,7 @@ def _to_number_text(token: str) -> str:
 
 def scan_report(text: str, ledger: dict, ignore_upto: int = 10) -> Report:
     """Flags numbers in a report that match no ledger value. Lines containing 'prism:ignore' are skipped,
-    as are fenced code blocks, years 1900-2100 and integers up to `ignore_upto`."""
+    as are fenced code blocks, inline code, HTML tags, URLs, years 1900-2100 and integers up to `ignore_upto`."""
     r = Report("report-scan")
     known = _ledger_numbers(ledger)
     body = FENCE_RE.sub("", text)
@@ -122,6 +123,7 @@ def scan_report(text: str, ledger: dict, ignore_upto: int = 10) -> Report:
     for lineno, line in enumerate(body.splitlines(), 1):
         if "prism:ignore" in line:
             continue
+        line = MARKUP_RE.sub(" ", line)  # HTML tags, URLs and inline code are not claims
         for m in NUMBER_RE.finditer(line):
             token = m.group(0).replace(" ", "")
             pct = token.endswith("%")
